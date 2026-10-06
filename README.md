@@ -2,9 +2,9 @@
 
 双页静态个人网站：技术简历与动漫、游戏、音乐兴趣页。打开 `dist/index.html` 即可查看；发布时使用 `dist` 目录。
 
-## 替换内容
+## 内容
 
-- `dist/index.html`：将“你的名字”、院校、时间、竞赛、项目、课设、邮箱与 GitHub 链接改为真实资料。
+- `dist/index.html`：简历页依据 `CV_Chen Fubin.pdf` 更新，并加入 2026 年 9 月起就读早稻田大学 IPS 的信息。CV 未单独标注课程设计，页面保留了待补充说明。
 - `dist/afterhours.html`：把示例动漫、游戏、歌单改为自己的收藏。歌单是展示列表，不含音频播放。
 - `dist/assets/tech-world.png` 与 `dream-city.png`：原创生成的背景图。
 
