@@ -3,8 +3,8 @@ import "./globals.css";
 import { SiteChrome } from "./site-chrome";
 
 export const metadata: Metadata = {
-  title: "陈甫彬 · 技术与热爱",
-  description: "陈甫彬的个人简历、动漫游戏音乐收藏与生活日志。",
+  title: "CHEN FUBIN · 技术与热爱",
+  description: "CHEN FUBIN 的个人简历、动漫游戏音乐收藏与生活日志。",
   icons: { icon: "/favicon.svg" },
 };
 

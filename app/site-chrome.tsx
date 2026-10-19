@@ -41,7 +41,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     </div>}
     <header className="site-header">
       <div className="header-inner container">
-        <a className="brand" href="/" aria-label="陈甫彬的首页"><span className="brand-icon">✳</span><span><strong>陈甫彬</strong><small>CHEN FUBIN</small></span></a>
+        <a className="brand" href="/" aria-label="CHEN FUBIN 的首页"><span className="brand-icon">✳</span><span><strong>CHEN FUBIN</strong><small>PERSONAL SPACE</small></span></a>
         <nav className={`main-nav ${menu ? "nav-open" : ""}`} aria-label="主导航">
           {nav.map((item, i) => <a key={item.href} href={item.href} className={path === item.href ? "active" : ""} onClick={() => setMenu(false)}><span className="nav-number">0{i + 1}</span>{item.label}<small>{item.en}</small></a>)}
         </nav>
