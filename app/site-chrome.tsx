@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, Music2, Volume2, X } from "lucide-react";
 
 const nav = [
@@ -15,18 +16,29 @@ const petals = Array.from({ length: 18 }, (_, i) => ({
   size: `${8 + (i % 4) * 3}px`,
 }));
 
+export function PageLink({ href, onClick, ...props }: React.ComponentProps<"a"> & { href: string }) {
+  const router = useRouter();
+  return <a href={href} {...props} onClick={event => {
+    onClick?.(event);
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try { router.push(href); }
+    catch { window.location.assign(href); return; }
+    window.setTimeout(() => { if (window.location.pathname !== href) window.location.assign(href); }, 2500);
+  }}/>;
+}
+
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const [intro, setIntro] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [path, setPath] = useState("/");
+  const path = usePathname();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState<string | null>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicNotice, setMusicNotice] = useState("");
 
   useEffect(() => {
-    setPath(window.location.pathname);
     if (!sessionStorage.getItem("cfb-entered")) setIntro(true);
     let cancelled = false;
     async function findMusic() {
@@ -41,6 +53,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             if (cancelled) return;
             audio.src = url;
             audio.loop = true;
+            const savedTime = Number(sessionStorage.getItem("cfb-music-time"));
+            if (Number.isFinite(savedTime) && savedTime > 0) {
+              const restore = () => { try { audio.currentTime = savedTime; } catch { /* wait for metadata */ } };
+              audio.addEventListener("loadedmetadata", restore, { once: true });
+              if (audio.readyState >= 1) restore();
+            }
             setTrack(url);
             if (sessionStorage.getItem("cfb-entered") && localStorage.getItem("cfb-music-off") !== "1") {
               try { await audio.play(); setMusicPlaying(true); } catch { setMusicPlaying(false); }
@@ -82,7 +100,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return <>
     <a className="skip-link" href="#main">跳转到正文</a>
-    <audio ref={audioRef} preload="auto" aria-hidden="true" onEnded={() => setMusicPlaying(false)}/>
+    <audio ref={audioRef} preload="auto" aria-hidden="true" onTimeUpdate={event => sessionStorage.setItem("cfb-music-time", String(event.currentTarget.currentTime))} onEnded={() => setMusicPlaying(false)}/>
     <div className="petal-field" aria-hidden="true">{petals.map((petal, i) => <span key={i} className="petal" style={{ "--petal-left": petal.left, "--petal-delay": petal.delay, "--petal-duration": petal.duration, "--petal-size": petal.size } as React.CSSProperties}/>)}</div>
     {intro && <div className={`intro-screen ${leaving ? "intro-leaving" : ""}`} role="dialog" aria-label="进入网站">
       <div className="intro-inner">
@@ -98,9 +116,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     </div>}
     <header className="site-header">
       <div className="header-inner container">
-        <a className="brand" href="/" aria-label="CHEN FUBIN 的首页"><span className="brand-icon">✳</span><span><strong>CHEN FUBIN</strong><small>PERSONAL SPACE</small></span></a>
+        <PageLink className="brand" href="/" aria-label="CHEN FUBIN 的首页"><span className="brand-icon">✳</span><span><strong>CHEN FUBIN</strong><small>PERSONAL SPACE</small></span></PageLink>
         <nav className={`main-nav ${menu ? "nav-open" : ""}`} aria-label="主导航">
-          {nav.map((item, i) => <a key={item.href} href={item.href} className={path === item.href ? "active" : ""} onClick={() => setMenu(false)}><span className="nav-number">0{i + 1}</span>{item.label}<small>{item.en}</small></a>)}
+          {nav.map((item, i) => <PageLink key={item.href} href={item.href} className={path === item.href ? "active" : ""} onClick={() => setMenu(false)}><span className="nav-number">0{i + 1}</span>{item.label}<small>{item.en}</small></PageLink>)}
         </nav>
         <a className="header-email" href="mailto:shunrong233@gmail.com">联系我 <ArrowUpRight size={16}/></a>
         <button className={`music-toggle ${musicPlaying ? "is-playing" : ""}`} type="button" aria-label={musicPlaying ? "暂停背景音乐" : "播放背景音乐"} title={musicPlaying ? "暂停音乐" : "播放音乐"} aria-pressed={musicPlaying} onClick={toggleMusic}>{musicPlaying ? <Volume2 size={18}/> : <Music2 size={18}/>}</button>
@@ -109,7 +127,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     </header>
     {children}
     {musicNotice && <div className="music-notice" role="status">{musicNotice}</div>}
-    <footer className="site-footer"><div className="container footer-main"><div><span className="footer-star">✳</span><strong>CHEN FUBIN</strong><p>软件工程 · 项目 · 兴趣 · 日志</p></div><div className="footer-links"><a href="/">个人简历</a><a href="/interests">兴趣收藏</a><a href="/journal">生活日志</a><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。</span></div></footer>
+    <footer className="site-footer"><div className="container footer-main"><div><span className="footer-star">✳</span><strong>CHEN FUBIN</strong><p>Follow your heart</p></div><div className="footer-links"><PageLink href="/">个人简历</PageLink><PageLink href="/interests">兴趣收藏</PageLink><PageLink href="/journal">生活日志</PageLink><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。音乐来源：SHIFT UP。</span></div></footer>
   </>;
 }
 

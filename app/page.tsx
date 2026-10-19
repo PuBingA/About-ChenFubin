@@ -1,10 +1,10 @@
 import { ArrowDown, ArrowUpRight, Code2, Sparkles } from "lucide-react";
-import { Mascots } from "./site-chrome";
+import { Mascots, PageLink } from "./site-chrome";
 
 const awards = [
   ["2026", "奖学金", "早稻田大学自费留学生部分学费减免奖学金", "学费减免"],
   ["2025", "创新竞赛", "第二届“SSE Cup 海聚英才”上海创新大赛", "二等奖"],
-  ["2025", "全国竞赛", "第十九届“挑战杯”全国大学生竞赛", "一等奖"],
+  ["2025", "校内竞赛", "第十九届“挑战杯”同济大学校内赛", "一等奖"],
   ["2023", "奖学金", "同济大学优秀学生奖学金", "二等奖学金"],
   ["2022", "校内竞赛", "同济大学新生结构竞赛", "三等奖"],
 ];
@@ -29,7 +29,7 @@ function SectionTitle({ num, eyebrow, title, accent, desc }: { num: string; eyeb
 
 export default function Home() {
   return <main id="main">
-    <section className="hero home-hero" id="top"><div className="hero-sheen"/><div className="hero-light hero-light-one"/><div className="hero-light hero-light-two"/><div className="hero-spark hero-spark-one">✦</div><div className="hero-spark hero-spark-two">✧</div><div className="container hero-layout"><div className="hero-copy"><span className="hero-kicker"><Sparkles size={15}/> CHEN FUBIN</span><h1>你好，我是<br/><span>CHEN FUBIN.</span></h1><div className="hero-deco" aria-hidden="true"><span/><span/><span/></div><div className="hero-buttons"><a className="primary-button" href="#about">查看简历 <ArrowUpRight size={18}/></a><a className="secondary-button" href="/interests">兴趣页 <ArrowUpRight size={18}/></a></div></div><div className="hero-feature"><div className="feature-top"><span>PERSONAL FILE</span><span>№ 001</span></div><div className="feature-main"><div className="feature-monogram">C<span>F</span></div><p>TECHNOLOGY<br/>× IMAGINATION</p></div><div className="feature-foot"><span>CHEN FUBIN</span><span className="feature-flower">✳</span></div><Mascots note="欢迎"/></div></div><a href="#about" className="hero-scroll" aria-label="向下浏览"><ArrowDown size={17}/> SCROLL TO EXPLORE</a></section>
+    <section className="hero home-hero" id="top"><div className="hero-sheen"/><div className="hero-light hero-light-one"/><div className="hero-light hero-light-two"/><div className="hero-spark hero-spark-one">✦</div><div className="hero-spark hero-spark-two">✧</div><div className="container hero-layout"><div className="hero-copy"><span className="hero-kicker"><Sparkles size={15}/> CHEN FUBIN</span><h1>你好，我是<br/><span>CHEN FUBIN.</span></h1><div className="hero-deco" aria-hidden="true"><span/><span/><span/></div><div className="hero-buttons"><a className="primary-button" href="#about">查看简历 <ArrowUpRight size={18}/></a><PageLink className="secondary-button" href="/interests">兴趣页 <ArrowUpRight size={18}/></PageLink></div></div><div className="hero-feature"><div className="feature-top"><span>PERSONAL FILE</span><span>№ 001</span></div><div className="feature-main"><div className="feature-japanese" lang="ja">満ちてゆく</div><div className="feature-japanese-rule" aria-hidden="true"><span>✦</span></div></div><div className="feature-foot"><span>CHEN FUBIN</span><span className="feature-flower">✳</span></div><Mascots note="欢迎"/></div></div><a href="#about" className="hero-scroll" aria-label="向下浏览"><ArrowDown size={17}/> SCROLL TO EXPLORE</a></section>
 
 
 
