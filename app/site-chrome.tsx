@@ -18,13 +18,13 @@ const petals = Array.from({ length: 18 }, (_, i) => ({
 
 export function PageLink({ href, onClick, ...props }: React.ComponentProps<"a"> & { href: string }) {
   const router = useRouter();
-  return <a href={href} {...props} onClick={event => {
+  return <a href={href} {...props} onMouseEnter={event => { props.onMouseEnter?.(event); if (window.location.pathname !== href) router.prefetch(href); }} onFocus={event => { props.onFocus?.(event); if (window.location.pathname !== href) router.prefetch(href); }} onClick={event => {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if (window.location.pathname === href) return;
     try { router.push(href); }
     catch { window.location.assign(href); return; }
-    window.setTimeout(() => { if (window.location.pathname !== href) window.location.assign(href); }, 2500);
   }}/>;
 }
 
@@ -100,7 +100,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return <>
     <a className="skip-link" href="#main">跳转到正文</a>
-    <audio ref={audioRef} preload="auto" aria-hidden="true" onTimeUpdate={event => sessionStorage.setItem("cfb-music-time", String(event.currentTarget.currentTime))} onEnded={() => setMusicPlaying(false)}/>
+    <audio ref={audioRef} preload="metadata" aria-hidden="true" onTimeUpdate={event => sessionStorage.setItem("cfb-music-time", String(event.currentTarget.currentTime))} onEnded={() => setMusicPlaying(false)}/>
     <div className="petal-field" aria-hidden="true">{petals.map((petal, i) => <span key={i} className="petal" style={{ "--petal-left": petal.left, "--petal-delay": petal.delay, "--petal-duration": petal.duration, "--petal-size": petal.size } as React.CSSProperties}/>)}</div>
     {intro && <div className={`intro-screen ${leaving ? "intro-leaving" : ""}`} role="dialog" aria-label="进入网站">
       <div className="intro-inner">
