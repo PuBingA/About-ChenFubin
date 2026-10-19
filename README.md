@@ -5,7 +5,7 @@
 ## 页面与内容
 
 - `/`：根据原始 CV 整理的学历、奖项、项目、技能；包含 2026 年 9 月起就读早稻田大学的信息。
-- `/interests`：动漫、游戏和音乐收藏。除碧蓝航线及信浓、武藏外，其他作品与歌单是可替换示例，见 `app/interests/page.tsx`。
+- `/interests`：动漫、游戏和音乐收藏。站点主人登录后可在当前分类点击「添加收藏」，填写标题、文字描述并上传封面图片；卡片保存在 D1，图片保存在 R2，可跨设备查看和删除。封面支持 JPG、PNG、WebP，最大 5 MB。现有示例卡片定义在 `app/interests/collection-client.tsx`。
 - `/journal`：云端日志。站点主人登录后可发布文字和最多 4 张图片，也可删除自己的日志。文字存在 D1，图片存在 R2，跨设备同步。每张图片最多 5 MB，支持 JPG、PNG、WebP。新站点的日志初始为空。
 
 目前 Sites 站点仍是仅主人可访问的私有站点。日志写入接口还会在服务端核对站点主人的登录邮箱。若日后开放站点访问，访客可以阅读，发布和删除仍仅限主人。
@@ -14,7 +14,7 @@
 
 需要 Node.js 22.13 或更新版本。安装依赖后运行 `npm run db:generate`（仅当修改 schema），将待执行的 `drizzle/*.sql` 按顺序应用到本地 D1，再运行 `npm run dev`。具体命令见 Sites Vinext starter 的 Local D1 migrations 说明。发布时使用 `.openai/hosting.json` 中已有的 Sites 项目 ID；云端迁移会随版本部署执行。
 
-主要代码位于 `app/`；`db/schema.ts` 定义日志表；`public/assets/` 存放背景和 Q 版角色图片。
+主要代码位于 `app/`；`db/schema.ts` 定义日志与兴趣收藏表；`public/assets/` 存放背景和 Q 版角色图片。简历两组项目卡片的 GitHub 地址定义在 `app/page.tsx`。
 
 ## 背景音乐
 

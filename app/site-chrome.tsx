@@ -84,13 +84,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <a className="skip-link" href="#main">跳转到正文</a>
     <audio ref={audioRef} preload="auto" aria-hidden="true" onEnded={() => setMusicPlaying(false)}/>
     <div className="petal-field" aria-hidden="true">{petals.map((petal, i) => <span key={i} className="petal" style={{ "--petal-left": petal.left, "--petal-delay": petal.delay, "--petal-duration": petal.duration, "--petal-size": petal.size } as React.CSSProperties}/>)}</div>
-    {intro && <div className={`intro-screen ${leaving ? "intro-leaving" : ""}`} role="dialog" aria-label="进入个人主页">
+    {intro && <div className={`intro-screen ${leaving ? "intro-leaving" : ""}`} role="dialog" aria-label="进入网站">
       <div className="intro-inner">
+        <div className="intro-glow intro-glow-blue"/><div className="intro-glow intro-glow-pink"/>
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
         <span className="intro-overline">CHEN FUBIN</span>
         <span className="intro-symbol">✦</span>
-        <h1>个人主页</h1>
-        <p>简历 · 兴趣 · 日志</p>
+        <h1>欢迎来到我的个人网站</h1>
+        <p lang="ja">ようこそ</p>
         <button type="button" className="primary-button intro-enter" onClick={enter}>点击进入 <ArrowUpRight size={18}/></button>
         <span className="intro-foot">PORTFOLIO / 2026</span>
       </div>
@@ -113,6 +114,13 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 }
 
 export function Mascots({ note = "欢迎" }: { note?: string }) {
-  const [talking, setTalking] = useState(false);
-  return <div className="mascot-group"><button className="mascot mascot-shinano" type="button" aria-label="与信浓互动" onClick={() => setTalking(!talking)}><img src="/assets/shinano-chibi.png" alt="碧蓝航线信浓 Q 版"/><span>信浓</span></button><button className="mascot mascot-musashi" type="button" aria-label="与武藏互动" onClick={() => setTalking(!talking)}><img src="/assets/musashi-chibi.png" alt="碧蓝航线武藏 Q 版"/><span>武藏</span></button>{talking && <span className="mascot-bubble" role="status">{note}</span>}</div>;
+  const [active, setActive] = useState<"shinano" | "musashi" | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  function greet(character: "shinano" | "musashi") {
+    if (timer.current) clearTimeout(timer.current);
+    setActive(character);
+    timer.current = setTimeout(() => setActive(null), 2100);
+  }
+  return <div className="mascot-group"><button className={`mascot mascot-shinano ${active === "shinano" ? "is-waving" : ""}`} type="button" aria-label="与信浓互动" onClick={() => greet("shinano")}><img src="/assets/shinano-chibi.png" alt="碧蓝航线信浓 Q 版"/><span>信浓</span></button><button className={`mascot mascot-musashi ${active === "musashi" ? "is-waving" : ""}`} type="button" aria-label="与武藏互动" onClick={() => greet("musashi")}><img src="/assets/musashi-chibi.png" alt="碧蓝航线武藏 Q 版"/><span>武藏</span></button>{active && <span className="mascot-bubble" role="status">{note} ✦</span>}</div>;
 }

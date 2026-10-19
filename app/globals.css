@@ -35,3 +35,77 @@
 @keyframes petal-fall{0%{transform:translate3d(-25px,-12vh,0) rotate(0deg)}45%{transform:translate3d(28px,55vh,0) rotate(290deg)}100%{transform:translate3d(-12px,116vh,0) rotate(640deg)}}
 @media(max-width:700px){.music-toggle{margin-left:auto}.menu-toggle{margin-left:0}.petal:nth-child(n+11){display:none}.education-card .school-logo{width:108px;height:50px}.education-card .card-kicker{max-width:calc(100% - 118px)}}
 @media(prefers-reduced-motion:reduce){.petal-field{display:none}}
+
+/* Entry and resume motion */
+.intro-inner h1{font-size:clamp(34px,5vw,58px);max-width:620px;margin:0 auto;text-wrap:balance}
+.intro-inner p[lang="ja"]{font-size:18px;letter-spacing:.32em;color:var(--deep);font-weight:700;margin:17px 0 31px}
+.intro-symbol{animation:intro-symbol-float 4s ease-in-out infinite}
+.intro-orbit-one{animation:intro-orbit-turn 32s linear infinite;border-style:dashed}
+.intro-orbit-two{animation:intro-orbit-turn 48s linear infinite reverse}
+.intro-glow{position:absolute;width:310px;height:310px;border-radius:50%;filter:blur(42px);opacity:.48;pointer-events:none;z-index:-1;animation:intro-glow-drift 8s ease-in-out infinite alternate}
+.intro-glow-blue{left:-35px;top:5%;background:#b8def1}
+.intro-glow-pink{right:-30px;bottom:-5%;background:#f9d6e6;animation-delay:-4s}
+.home-hero{isolation:isolate}
+.hero-sheen{background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.28) 39%,transparent 58%);background-size:220% 100%;animation:hero-shimmer 13s ease-in-out infinite}
+.hero-light{position:absolute;border-radius:50%;filter:blur(24px);opacity:.4;pointer-events:none;animation:hero-light-drift 10s ease-in-out infinite alternate}
+.hero-light-one{width:290px;height:290px;background:#bfebfb;right:18%;top:8%}
+.hero-light-two{width:240px;height:240px;background:#fbd5e5;right:1%;bottom:2%;animation-delay:-5s}
+.hero-spark{position:absolute;color:#e79dbb;font-size:28px;pointer-events:none;animation:hero-sparkle 5s ease-in-out infinite}
+.hero-spark-one{left:47%;top:22%}.hero-spark-two{right:9%;bottom:18%;animation-delay:-2.5s;color:#8bbfdb}
+.hero-copy{animation:hero-appear .8s ease-out both}.hero-feature{animation:hero-feature-appear 1.05s .12s ease-out both}
+.hero-deco{width:228px;height:39px;display:flex;align-items:center;gap:11px;margin:2px 0 30px}
+.hero-deco:before{content:"";display:block;width:95px;height:1px;background:linear-gradient(90deg,var(--deep),#d9eaf3)}
+.hero-deco span{width:8px;height:8px;border-radius:50%;border:1px solid #a9d4e9;background:#fff;box-shadow:0 0 0 4px rgba(223,241,250,.8)}
+.hero-deco span:nth-child(2){background:#f0a5c1;border-color:#f0a5c1;box-shadow:0 0 0 4px rgba(250,220,232,.8)}
+.hero-deco span:nth-child(3){width:5px;height:5px;background:#8ac2de}
+.education-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,42%);align-items:stretch;padding:0;min-height:210px}
+.education-card:after{content:none}
+.edu-copy{position:relative;z-index:1;padding:29px 12px 24px 29px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.education-card .card-kicker{max-width:none;display:block;font-size:10px;line-height:1.6;letter-spacing:.12em}
+.education-card h3{clear:none;padding:0;font-size:24px;white-space:nowrap;margin:17px 0 7px}
+.education-card p{margin:0;font-size:11px;line-height:1.5}
+.edu-crest{position:relative;display:grid;place-items:center;overflow:hidden;margin:12px 12px 12px 0;border-radius:16px}
+.edu-crest:before,.edu-crest:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.72);border-radius:50%;width:170px;height:170px;pointer-events:none}
+.edu-crest:after{width:220px;height:220px}
+.edu-crest.waseda{background:linear-gradient(135deg,#fff4f7,#f8e9ef)}
+.edu-crest.tongji{background:linear-gradient(135deg,#0b73a9,#004d79)}
+.edu-crest img{position:relative;z-index:1;width:95%;height:auto;max-height:75%;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(36,68,93,.1))}
+.edu-crest.tongji img{width:94%}
+.mascot img{transform-origin:50% 85%;animation:mascot-idle-shinano 4.1s ease-in-out infinite;will-change:transform}
+.mascot-musashi img{animation-name:mascot-idle-musashi;animation-duration:3.7s;animation-delay:-1.7s}
+.mascot.is-waving img,.mascot-musashi.is-waving img{animation:mascot-wave .55s ease-in-out 3}
+.mascot-bubble{animation:mascot-bubble-in .22s ease-out both}
+.project-link{display:block;position:relative;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;outline-offset:4px}
+.project-link:hover,.project-link:focus-visible{transform:translateY(-7px);border-color:#a8d6ec;box-shadow:0 25px 50px rgba(67,137,177,.2)}
+.project-link:focus-visible{outline:3px solid var(--pink)}
+.project-link .project-glyph{transition:transform .4s ease,text-shadow .4s ease}
+.project-link:hover .project-glyph,.project-link:focus-visible .project-glyph{transform:scale(1.12) rotate(-7deg);text-shadow:12px 12px 0 rgba(255,255,255,.6)}
+.project-visual-caption{display:flex;align-items:center;gap:5px}
+.more-stack{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.more-stack svg{transition:transform .25s}.more-card:hover .more-stack svg{transform:translate(3px,-3px)}
+@keyframes intro-symbol-float{50%{transform:translateY(-9px) rotate(12deg);box-shadow:0 15px 35px rgba(80,145,180,.2)}}
+@keyframes intro-orbit-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes intro-glow-drift{to{transform:translate(38px,-25px) scale(1.2)}}
+@keyframes hero-shimmer{0%,25%{background-position:110% 0}70%,100%{background-position:-110% 0}}
+@keyframes hero-light-drift{to{transform:translate(-38px,22px) scale(1.18)}}
+@keyframes hero-sparkle{50%{opacity:.3;transform:translateY(-12px) scale(.7) rotate(30deg)}}
+@keyframes hero-appear{from{opacity:0;transform:translateY(23px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-feature-appear{from{opacity:0;transform:translateY(22px) rotate(6deg)}to{opacity:1;transform:translateY(0) rotate(2deg)}}
+@keyframes mascot-idle-shinano{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes mascot-idle-musashi{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes mascot-wave{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-9deg)}70%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes mascot-bubble-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hero-spark-one{left:85%;top:12%}.hero-spark-two{right:15%;bottom:4%}.edu-copy{padding-left:19px}.education-card{grid-template-columns:minmax(0,1fr) minmax(115px,41%)}.education-card h3{font-size:21px}.education-card .card-kicker{font-size:8px}.edu-crest{margin:10px 10px 10px 0}.intro-inner h1{max-width:340px}}
+@media(prefers-reduced-motion:reduce){.intro-glow,.hero-light,.hero-spark{animation:none}.mascot img,.mascot.is-waving img{animation:none}}
+
+/* Editable interest collection */
+.collection-add{gap:8px;padding:11px 17px}
+.interest-composer{padding:26px;margin:-13px 0 32px;background:linear-gradient(135deg,#fff,#f7fbfe)}
+.interest-composer-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.interest-composer-heading h3{font-size:22px;margin:7px 0 0}.interest-composer-heading>span{font-size:11px;color:#8aa5b5}
+.interest-form-grid{display:grid;grid-template-columns:minmax(190px,32%) 1fr;gap:20px}
+.interest-upload{min-height:230px;border:1px dashed #a9d3e8;border-radius:14px;background:#eef8fd;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer;overflow:hidden;position:relative}
+.interest-upload:hover{background:#e8f5fc}.interest-upload span{font-size:13px;font-weight:700}.interest-upload small{font-size:10px;color:#8aa4b4}.interest-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.interest-upload:focus-within{outline:3px solid var(--pink);outline-offset:3px}.interest-upload.has-preview{background:#dceef7;border-style:solid}.interest-upload>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.interest-fields{display:grid;gap:13px;align-content:start}.interest-fields label{display:grid;gap:6px;color:#648398;font-size:12px;font-weight:700}.interest-fields input,.interest-fields textarea{width:100%;border:1px solid #d4e7f1;border-radius:9px;padding:11px 13px;background:#fff;color:var(--ink);outline:none;resize:vertical;font-size:13px;font-weight:400}.interest-fields input:focus,.interest-fields textarea:focus{border-color:#86bfdd;box-shadow:0 0 0 3px #dceff8}.interest-fields .primary-button{justify-self:end;gap:8px;padding:10px 16px}
+.interest-art-image:before,.interest-art-image:after{content:none}.interest-art-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.interest-card:hover .interest-art-image img{transform:scale(1.055)}.interest-delete{position:absolute;z-index:2;top:13px;right:13px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e2eaf0;border-radius:9px;background:rgba(255,255,255,.94);color:#b9577e;box-shadow:0 4px 12px rgba(50,80,105,.12)}.interest-delete:hover{background:#fff0f5}.interest-delete:disabled{opacity:.5;cursor:wait}
+@media(max-width:700px){.collection-top{display:flex;align-items:center}.collection-add{font-size:11px;padding:9px 11px}.interest-composer{padding:17px}.interest-composer-heading>span{display:none}.interest-form-grid{grid-template-columns:1fr}.interest-upload{min-height:180px}.interest-fields .primary-button{justify-self:stretch}}
