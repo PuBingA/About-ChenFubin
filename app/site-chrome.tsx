@@ -116,7 +116,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     </div>}
     <header className="site-header">
       <div className="header-inner container">
-        <PageLink className="brand" href="/" aria-label="CHEN FUBIN 的首页"><span className="brand-icon">✳</span><span><strong>CHEN FUBIN</strong><small>PERSONAL SPACE</small></span></PageLink>
+        <PageLink className="brand" href="/" aria-label="CHEN FUBIN 的首页"><span className="brand-icon"><img src="/assets/site-avatar.png" alt="" /></span><span><strong>CHEN FUBIN</strong><small>PERSONAL SPACE</small></span></PageLink>
         <nav className={`main-nav ${menu ? "nav-open" : ""}`} aria-label="主导航">
           {nav.map((item, i) => <PageLink key={item.href} href={item.href} className={path === item.href ? "active" : ""} onClick={() => setMenu(false)}><span className="nav-number">0{i + 1}</span>{item.label}<small>{item.en}</small></PageLink>)}
         </nav>
@@ -127,7 +127,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     </header>
     {children}
     {musicNotice && <div className="music-notice" role="status">{musicNotice}</div>}
-    <footer className="site-footer"><div className="container footer-main"><div><span className="footer-star">✳</span><strong>CHEN FUBIN</strong><p>Follow your heart</p></div><div className="footer-links"><PageLink href="/">个人简历</PageLink><PageLink href="/interests">兴趣收藏</PageLink><PageLink href="/journal">生活日志</PageLink><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。音乐来源：SHIFT UP。</span></div></footer>
+    <footer className="site-footer"><div className="container footer-main"><div><img className="footer-avatar" src="/assets/site-avatar.png" alt=""/><strong>CHEN FUBIN</strong><p>Follow your heart</p></div><div className="footer-links"><PageLink href="/">个人简历</PageLink><PageLink href="/interests">兴趣收藏</PageLink><PageLink href="/journal">生活日志</PageLink><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。音乐来源：SHIFT UP。</span></div></footer>
   </>;
 }
 

@@ -11,6 +11,7 @@ export const interestCards = sqliteTable("interest_cards", {
   id: text("id").primaryKey(),
   category: text("category").notNull(),
   title: text("title").notNull(),
+  subtitle: text("subtitle").notNull().default(""),
   description: text("description").notNull(),
   imageKey: text("image_key").notNull(),
   createdAt: text("created_at").notNull(),

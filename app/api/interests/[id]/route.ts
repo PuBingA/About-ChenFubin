@@ -12,6 +12,10 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
   if (request.headers.get("origin") !== new URL(request.url).origin) return Response.json({ error: "请求来源无效。" }, { status: 403 });
   const { id } = await params;
   const db = getDb();
+  if (/^sample:(anime|games|music):[0-2]$/.test(id)) {
+    await db.insert(interestCards).values({ id, category: id.split(":")[1], title: "", subtitle: "", description: "", imageKey: "", createdAt: new Date().toISOString() }).onConflictDoNothing();
+    return Response.json({ ok: true });
+  }
   const [card] = await db.select().from(interestCards).where(eq(interestCards.id, id)).limit(1);
   if (!card) return Response.json({ error: "卡片不存在。" }, { status: 404 });
   await db.delete(interestCards).where(eq(interestCards.id, id));

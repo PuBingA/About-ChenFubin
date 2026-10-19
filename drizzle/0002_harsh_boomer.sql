@@ -1,0 +1,1 @@
+ALTER TABLE `interest_cards` ADD `subtitle` text DEFAULT '' NOT NULL;
