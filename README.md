@@ -1,5 +1,10 @@
 # CHEN FUBIN 的个人主页
 
+## 访问地址
+
+- [游客访问](https://about-chenfubin.shunrong233.chatgpt.site/)：无需登录，直接浏览网站。
+- [本人管理登录](https://about-chenfubin.shunrong233.chatgpt.site/signin-with-chatgpt?return_to=/journal)：使用站点主人账号登录后，可添加或删除收藏和日志。
+
 ## 页面与内容
 
 - `/`：根据原始 CV 整理的学历、奖项、项目、技能；包含 2026 年 9 月起就读早稻田大学的信息。
