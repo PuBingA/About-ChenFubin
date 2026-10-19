@@ -1,42 +1,98 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, Music2, Volume2, X } from "lucide-react";
 
 const nav = [
   { href: "/", label: "个人简历", en: "PROFILE" },
   { href: "/interests", label: "兴趣收藏", en: "INTERESTS" },
   { href: "/journal", label: "生活日志", en: "JOURNAL" },
 ];
+const petals = Array.from({ length: 18 }, (_, i) => ({
+  left: `${(i * 37 + 9) % 100}%`,
+  delay: `${-(i * 1.37)}s`,
+  duration: `${12 + (i % 5) * 2}s`,
+  size: `${8 + (i % 4) * 3}px`,
+}));
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const [intro, setIntro] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [menu, setMenu] = useState(false);
   const [path, setPath] = useState("/");
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [track, setTrack] = useState<string | null>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicNotice, setMusicNotice] = useState("");
 
   useEffect(() => {
     setPath(window.location.pathname);
     if (!sessionStorage.getItem("cfb-entered")) setIntro(true);
+    let cancelled = false;
+    async function findMusic() {
+      const audio = audioRef.current;
+      if (!audio) return;
+      for (const [url, type] of [["/music/background.mp3", "audio/mpeg"], ["/music/background.flac", "audio/flac"]]) {
+        if (type === "audio/flac" && !audio.canPlayType("audio/flac") && !audio.canPlayType("audio/x-flac")) continue;
+        try {
+          const response = await fetch(url, { method: "HEAD" });
+          const contentType = response.headers.get("content-type") || "";
+          if (response.ok && (contentType.startsWith("audio/") || contentType.includes("octet-stream"))) {
+            if (cancelled) return;
+            audio.src = url;
+            audio.loop = true;
+            setTrack(url);
+            if (sessionStorage.getItem("cfb-entered") && localStorage.getItem("cfb-music-off") !== "1") {
+              try { await audio.play(); setMusicPlaying(true); } catch { setMusicPlaying(false); }
+            }
+            return;
+          }
+        } catch { /* try the next local file */ }
+      }
+    }
+    void findMusic();
+    return () => { cancelled = true; };
   }, []);
 
   function enter() {
+    if (track && audioRef.current && localStorage.getItem("cfb-music-off") !== "1") {
+      void audioRef.current.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    }
     setLeaving(true);
     sessionStorage.setItem("cfb-entered", "1");
     window.setTimeout(() => { setIntro(false); setLeaving(false); }, 620);
   }
 
+  function toggleMusic() {
+    const audio = audioRef.current;
+    if (!track || !audio) {
+      setMusicNotice("暂未添加音乐");
+      window.setTimeout(() => setMusicNotice(""), 2400);
+      return;
+    }
+    if (audio.paused) {
+      localStorage.removeItem("cfb-music-off");
+      void audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicNotice("浏览器已阻止播放，请再点一次"));
+    } else {
+      audio.pause();
+      localStorage.setItem("cfb-music-off", "1");
+      setMusicPlaying(false);
+    }
+  }
+
   return <>
     <a className="skip-link" href="#main">跳转到正文</a>
+    <audio ref={audioRef} preload="auto" aria-hidden="true" onEnded={() => setMusicPlaying(false)}/>
+    <div className="petal-field" aria-hidden="true">{petals.map((petal, i) => <span key={i} className="petal" style={{ "--petal-left": petal.left, "--petal-delay": petal.delay, "--petal-duration": petal.duration, "--petal-size": petal.size } as React.CSSProperties}/>)}</div>
     {intro && <div className={`intro-screen ${leaving ? "intro-leaving" : ""}`} role="dialog" aria-label="进入个人主页">
       <div className="intro-inner">
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
-        <span className="intro-overline">CHEN FUBIN · PERSONAL SPACE</span>
+        <span className="intro-overline">CHEN FUBIN</span>
         <span className="intro-symbol">✦</span>
-        <h1>欢迎来到我的<br/><em>小小世界</em></h1>
-        <p>技术、故事和正在发生的生活。</p>
+        <h1>个人主页</h1>
+        <p>简历 · 兴趣 · 日志</p>
         <button type="button" className="primary-button intro-enter" onClick={enter}>点击进入 <ArrowUpRight size={18}/></button>
-        <span className="intro-foot">2026 · TOKYO / SHANGHAI</span>
+        <span className="intro-foot">PORTFOLIO / 2026</span>
       </div>
     </div>}
     <header className="site-header">
@@ -46,15 +102,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           {nav.map((item, i) => <a key={item.href} href={item.href} className={path === item.href ? "active" : ""} onClick={() => setMenu(false)}><span className="nav-number">0{i + 1}</span>{item.label}<small>{item.en}</small></a>)}
         </nav>
         <a className="header-email" href="mailto:shunrong233@gmail.com">联系我 <ArrowUpRight size={16}/></a>
+        <button className={`music-toggle ${musicPlaying ? "is-playing" : ""}`} type="button" aria-label={musicPlaying ? "暂停背景音乐" : "播放背景音乐"} title={musicPlaying ? "暂停音乐" : "播放音乐"} aria-pressed={musicPlaying} onClick={toggleMusic}>{musicPlaying ? <Volume2 size={18}/> : <Music2 size={18}/>}</button>
         <button className="menu-toggle" type="button" aria-label={menu ? "关闭菜单" : "打开菜单"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={22}/> : <Menu size={22}/>}</button>
       </div>
     </header>
     {children}
-    <footer className="site-footer"><div className="container footer-main"><div><span className="footer-star">✳</span><strong>继续探索，继续记录。</strong><p>代码之外，也有海风与星光。</p></div><div className="footer-links"><a href="/">个人简历</a><a href="/interests">兴趣收藏</a><a href="/journal">生活日志</a><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。</span></div></footer>
+    {musicNotice && <div className="music-notice" role="status">{musicNotice}</div>}
+    <footer className="site-footer"><div className="container footer-main"><div><span className="footer-star">✳</span><strong>CHEN FUBIN</strong><p>软件工程 · 项目 · 兴趣 · 日志</p></div><div className="footer-links"><a href="/">个人简历</a><a href="/interests">兴趣收藏</a><a href="/journal">生活日志</a><a href="mailto:shunrong233@gmail.com">Email ↗</a></div></div><div className="container footer-bottom"><span>© 2026 CHEN FUBIN</span><span>Q 版角色素材：<a href="https://wiki.biligame.com/blhx/文件:信浓Q版立绘.png" target="_blank" rel="noreferrer">信浓</a> / <a href="https://wiki.biligame.com/blhx/文件:武藏Q版立绘.png" target="_blank" rel="noreferrer">武藏</a> · 碧蓝航线 BWIKI；角色版权归原权利方。</span></div></footer>
   </>;
 }
 
-export function Mascots({ note = "今天也要元气满满 ✦" }: { note?: string }) {
+export function Mascots({ note = "欢迎" }: { note?: string }) {
   const [talking, setTalking] = useState(false);
   return <div className="mascot-group"><button className="mascot mascot-shinano" type="button" aria-label="与信浓互动" onClick={() => setTalking(!talking)}><img src="/assets/shinano-chibi.png" alt="碧蓝航线信浓 Q 版"/><span>信浓</span></button><button className="mascot mascot-musashi" type="button" aria-label="与武藏互动" onClick={() => setTalking(!talking)}><img src="/assets/musashi-chibi.png" alt="碧蓝航线武藏 Q 版"/><span>武藏</span></button>{talking && <span className="mascot-bubble" role="status">{note}</span>}</div>;
 }
