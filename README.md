@@ -1,11 +1,17 @@
-# 个人主页
+# 陈甫彬的个人主页
 
-双页静态个人网站：技术简历与动漫、游戏、音乐兴趣页。打开 `dist/index.html` 即可查看；发布时使用 `dist` 目录。
+浅蓝、白色和粉色的三页个人网站：个人简历、兴趣收藏、生活日志。首页有首次进入动画。视觉参考 [碧蓝航线 BWIKI](https://wiki.biligame.com/blhx/首页)，页面布局和海景背景为本站原创。信浓、武藏 Q 版素材来自 BWIKI 对应文件页，来源链接见网站页脚。
 
-## 内容
+## 页面与内容
 
-- `dist/index.html`：简历页依据 `CV_Chen Fubin.pdf` 更新，并加入 2026 年 9 月起就读早稻田大学 IPS 的信息。CV 未单独标注课程设计，页面保留了待补充说明。
-- `dist/afterhours.html`：把示例动漫、游戏、歌单改为自己的收藏。歌单是展示列表，不含音频播放。
-- `dist/assets/tech-world.png` 与 `dream-city.png`：原创生成的背景图。
+- `/`：根据 `CV_Chen Fubin.pdf` 整理的学历、奖项、项目、技能；包含 2026 年 9 月起就读早稻田大学 IPS 的信息。
+- `/interests`：动漫、游戏和音乐收藏。除碧蓝航线及信浓、武藏外，其他作品与歌单是可替换示例，见 `app/interests/page.tsx`。
+- `/journal`：云端日志。站点主人登录后可发布文字和最多 4 张图片，也可删除自己的日志。文字存在 D1，图片存在 R2，跨设备同步。每张图片最多 5 MB，支持 JPG、PNG、WebP。新站点的日志初始为空。
 
-页面采用纯 HTML、CSS、JavaScript，没有构建依赖。入口动画只在同一个浏览器会话中显示一次；键盘可用 Escape 跳过。两页均适配手机和减少动态效果设置。
+目前 Sites 站点仍是仅主人可访问的私有站点。日志写入接口还会在服务端核对站点主人的登录邮箱。若日后开放站点访问，访客可以阅读，发布和删除仍仅限主人。
+
+## 本地开发
+
+需要 Node.js 22.13 或更新版本。安装依赖后运行 `npm run db:generate`（仅当修改 schema），将待执行的 `drizzle/*.sql` 按顺序应用到本地 D1，再运行 `npm run dev`。具体命令见 Sites Vinext starter 的 Local D1 migrations 说明。发布时使用 `.openai/hosting.json` 中已有的 Sites 项目 ID；云端迁移会随版本部署执行。
+
+主要代码位于 `app/`；`db/schema.ts` 定义日志表；`public/assets/` 存放背景和 Q 版角色图片。
